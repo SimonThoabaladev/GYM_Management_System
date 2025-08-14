@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>GYMMASTER - Gym Management System</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            padding: 140px 20px 80px 20px; 
+        }
+        
+            .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 95%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000; /* Makes sure it stays above other elements */
+        }
+
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+        
+       .login-btn {
+    padding: 8px 20px;
+    background-color: #333;
+    color: white !important; /* <-- this forces the white color */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 20px;
+    font-family: 'Arial', sans-serif;
+    font-weight: 500;
+    font-size: inherit;
+    display: inline-block;
+    text-decoration: none;
+    width: 100px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px; /* vertically center text */
+}
+
+        
+        .login-btn:hover {
+            background-color: #333;
+        }
+        
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            padding: 12px 30px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+            background-color: #f5f5f5;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 0 15px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        /* Styling for the contact form */
+        .contact-container {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 40px;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .contact-container h2 {
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .contact-container form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .form-left, .form-right {
+            width: 48%;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #a8d5ba;
+            color: black;
+            font-size: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #98c9aa;
+        }
+        .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    color: #333;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    padding: 12px 16px;
+    z-index: 1;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 900; /* Makes it bold */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Adds soft shadow */
+}
+
+
+        
+        
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+        <img src="images/Logo.png" alt="GymMaster Logo" style="height: 80px;">
+        </div>
+
+        <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <div class="dropdown">
+        <a href="#">PRICING</a>
+        <div class="dropdown-content">
+        <p><strong>Platinum:</strong> M800/month</p>
+        <p><strong>Gold:</strong> M500/month</p>
+        <p><strong>Silver:</strong> M300/month</p>
+        </div>
+        <a href="#" onclick="loadContactForm()">CONTACT</a>
+         </div>
+
+           <a class="login-btn" href="ClientRegister.jsp">SIGN UP</a>
+        <a class="login-btn" href="Login.jsp">LOGIN</a>
+        </div>
+    </div>
+    
+    <div class="hero">
+        <h1>GYM MASTER MANAGEMENT SYSTEM</h1>
+        
+        <p>The all-in-one gym management solution with built-in 24/7.Experience effortless automation and streamlined administration at a lower cost. It's better for you, your members, and your business.</p>
+       
+    </div>
+    
+    <!-- Placeholder for Contact Form -->
+    <div id="contact-form-container"></div>
+
+    <script>
+        function loadContactForm() {
+            const contactFormHTML = `
+                <div class="contact-container">
+                    <h2>Contact <span style="font-style: italic;">Us</span></h2>
+                    <form action="ContactServlet" method="post">
+                        <div class="form-left">
+                            <input type="text" name="name" placeholder="Name" required>
+                            <input type="email" name="email" placeholder="Email" required>
+                            <input type="text" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-right">
+                            <textarea name="message" placeholder="Message" required></textarea>
+                        </div>
+                        <div style="width: 100%; margin-top: 20px;">
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.getElementById('contact-form-container').innerHTML = contactFormHTML;
+        }
+    </script>
+
+</body>
+</html>
